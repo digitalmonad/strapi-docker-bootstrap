@@ -1,0 +1,13 @@
+version: "3.8"
+
+services:
+  strapi:
+    build: .
+    working_dir: /app
+    volumes:
+      - ./${PROJECT_DIR:-my-project}:/app
+    ports:
+      - "1337:1337"
+    stdin_open: true
+    tty: true
+    command: pnpm run develop
